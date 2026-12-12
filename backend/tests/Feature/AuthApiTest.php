@@ -79,4 +79,11 @@ class AuthApiTest extends TestCase
         Auth::forgetGuards();
         $this->withToken($token)->getJson('/api/user')->assertUnauthorized();
     }
+
+    public function test_unauthenticated_api_requests_return_json_without_a_login_route(): void
+    {
+        $this->get('/api/user')
+            ->assertUnauthorized()
+            ->assertJsonPath('message', 'Unauthenticated.');
+    }
 }
