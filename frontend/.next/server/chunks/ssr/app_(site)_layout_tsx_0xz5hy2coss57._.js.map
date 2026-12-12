@@ -1,0 +1,1 @@
+{"version":3,"sources":["../../../../app/%28site%29/layout.tsx"],"sourcesContent":["import type { ReactNode } from \"react\";\r\n\r\nexport default function SiteLayout({ children }: { children: ReactNode }) {\r\n  return children;\r\n}\r\n   "],"names":["SiteLayout","children"],"mappings":"uDAEe,SAASA,AAAW,UAAEC,CAAQ,CAA2B,EACtE,OAAOA,CACT"}

@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 4, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/admin/OneDrive/Documents/BSCS%203-1-project/frontend/app/(site)/layout.tsx"],"sourcesContent":["import type { ReactNode } from \"react\";\r\n\r\nexport default function SiteLayout({ children }: { children: ReactNode }) {\r\n  return children;\r\n}\r\n   "],"names":["SiteLayout","children"],"mappings":";;;;AAEe,SAASA,WAAW,EAAEC,QAAQ,EAA2B;IACtE,OAAOA;AACT"}}]
+}

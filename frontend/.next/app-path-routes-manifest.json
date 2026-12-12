@@ -1,0 +1,9 @@
+{
+  "/(site)/page": "/",
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/favicon.ico/route": "/favicon.ico",
+  "/login/page": "/login",
+  "/register/page": "/register",
+  "/tasks/page": "/tasks"
+}
