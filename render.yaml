@@ -8,6 +8,7 @@ services:
   - type: web
     name: taskmate-api
     runtime: docker
+    plan: free
     dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend
     healthCheckPath: /up
@@ -49,6 +50,7 @@ services:
   - type: web
     name: taskmate-web
     runtime: node
+    plan: free
     rootDir: frontend
     buildCommand: npm ci && npm run build
     startCommand: npm start
