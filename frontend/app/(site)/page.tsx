@@ -2,17 +2,26 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-
-const USER_STORAGE_KEY = "taskmate.user";
+import { apiRequest, ApiError, type ApiUser } from "../lib/api";
 
 export default function LandingPage() {
   const [authenticated, setAuthenticated] = useState(false);
 
   useEffect(() => {
-    const frame = window.requestAnimationFrame(() => {
-      setAuthenticated(Boolean(window.localStorage.getItem(USER_STORAGE_KEY)));
-    });
-    return () => window.cancelAnimationFrame(frame);
+    let active = true;
+    apiRequest<{ user: ApiUser }>("user")
+      .then(() => {
+        if (active) setAuthenticated(true);
+      })
+      .catch((error: unknown) => {
+        if (active && error instanceof ApiError && error.status === 401) {
+          setAuthenticated(false);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
   }, []);
 
   return (

@@ -2,9 +2,10 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { apiRequest, ApiError, type ApiTask, type ApiUser } from "../lib/api";
 
 type Task = {
-  id: string | number;
+  id: number;
   title: string;
   completed: boolean;
   createdAt: number;
@@ -12,35 +13,36 @@ type Task = {
 
 type Filter = "all" | "open" | "completed";
 
-const STORAGE_KEY = "taskmate.tasks";
-const USER_STORAGE_KEY = "taskmate.user";
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
-
 export default function TaskMatePage() {
   const router = useRouter();
   const [tasks, setTasks] = useState<Task[]>([]);
   const [title, setTitle] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
-  const [editingId, setEditingId] = useState<string | number | null>(null);
+  const [editingId, setEditingId] = useState<number | null>(null);
   const [editingTitle, setEditingTitle] = useState("");
   const [loaded, setLoaded] = useState(false);
   const [authenticated, setAuthenticated] = useState(false);
+  const [message, setMessage] = useState("");
 
   useEffect(() => {
-    const savedUser = window.localStorage.getItem(USER_STORAGE_KEY);
-    if (!savedUser) {
-      router.replace("/login");
-      return;
-    }
+    let active = true;
+    apiRequest<{ user: ApiUser }>("user")
+      .then(() => {
+        if (active) setAuthenticated(true);
+      })
+      .catch((error: unknown) => {
+        if (!active) return;
+        if (error instanceof ApiError && error.status === 401) {
+          router.replace("/login");
+        } else {
+          setMessage("Unable to verify your sign-in. Please try again.");
+          setLoaded(true);
+        }
+      });
 
-    try {
-      JSON.parse(savedUser);
-      const frame = window.requestAnimationFrame(() => setAuthenticated(true));
-      return () => window.cancelAnimationFrame(frame);
-    } catch {
-      window.localStorage.removeItem(USER_STORAGE_KEY);
-      router.replace("/login");
-    }
+    return () => {
+      active = false;
+    };
   }, [router]);
 
   useEffect(() => {
@@ -50,16 +52,7 @@ export default function TaskMatePage() {
 
     async function loadTasks() {
       try {
-        const response = await fetch(`${API_BASE}/api/tasks`);
-        if (!response.ok) throw new Error("Could not load tasks");
-
-        const serverTasks = await response.json() as Array<{
-          id: number;
-          title: string;
-          completed: boolean;
-          created_at: string;
-        }>;
-
+        const serverTasks = await apiRequest<ApiTask[]>("tasks");
         if (active) {
           setTasks(serverTasks.map((task) => ({
             id: task.id,
@@ -68,9 +61,13 @@ export default function TaskMatePage() {
             createdAt: new Date(task.created_at).getTime(),
           })));
         }
-      } catch {
-        const saved = window.localStorage.getItem(STORAGE_KEY);
-        if (active) setTasks(saved ? (JSON.parse(saved) as Task[]) : []);
+      } catch (error) {
+        if (!active) return;
+        if (error instanceof ApiError && error.status === 401) {
+          router.replace("/login");
+        } else {
+          setMessage(error instanceof Error ? error.message : "Could not load tasks.");
+        }
       } finally {
         if (active) setLoaded(true);
       }
@@ -80,11 +77,7 @@ export default function TaskMatePage() {
     return () => {
       active = false;
     };
-  }, [authenticated]);
-
-  useEffect(() => {
-    if (loaded && authenticated) window.localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
-  }, [tasks, loaded, authenticated]);
+  }, [authenticated, router]);
 
   const completedCount = tasks.filter((task) => task.completed).length;
   const openCount = tasks.length - completedCount;
@@ -95,64 +88,60 @@ export default function TaskMatePage() {
     return true;
   });
 
+  function reportRequestError(error: unknown): void {
+    if (error instanceof ApiError && error.status === 401) {
+      router.replace("/login");
+      return;
+    }
+
+    setMessage(error instanceof Error ? error.message : "The request could not be completed.");
+  }
+
   async function addTask(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const cleanTitle = title.trim();
     if (!cleanTitle) return;
 
-    const localTask: Task = {
-      id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
-      title: cleanTitle,
-      completed: false,
-      createdAt: Date.now(),
-    };
-    setTasks((current) => [localTask, ...current]);
-    setTitle("");
-
     try {
-      const response = await fetch(`${API_BASE}/api/tasks`, {
+      const savedTask = await apiRequest<ApiTask>("tasks", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ title: cleanTitle }),
       });
-      if (!response.ok) throw new Error("Could not create task");
-      const savedTask = await response.json() as {
-        id: number;
-        title: string;
-        completed: boolean;
-        created_at: string;
-      };
-      setTasks((current) => current.map((task) =>
-        task.id === localTask.id
-          ? { id: savedTask.id, title: savedTask.title, completed: savedTask.completed, createdAt: new Date(savedTask.created_at).getTime() }
-          : task,
-      ));
-    } catch {
-      // The task remains available in local state and browser storage.
+      setTasks((current) => [{
+        id: savedTask.id,
+        title: savedTask.title,
+        completed: savedTask.completed,
+        createdAt: new Date(savedTask.created_at).getTime(),
+      }, ...current]);
+      setTitle("");
+    } catch (error) {
+      reportRequestError(error);
     }
   }
 
-  async function toggleTask(id: string | number) {
+  async function toggleTask(id: number) {
     const task = tasks.find((item) => item.id === id);
     if (!task) return;
 
-    setTasks((current) =>
-      current.map((task) => task.id === id ? { ...task, completed: !task.completed } : task),
-    );
-
-    if (typeof id === "number") {
-      await fetch(`${API_BASE}/api/tasks/${id}`, {
+    try {
+      const updatedTask = await apiRequest<ApiTask>(`tasks/${id}`, {
         method: "PATCH",
-        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ completed: !task.completed }),
-      }).catch(() => undefined);
+      });
+      setTasks((current) =>
+        current.map((item) => item.id === id ? { ...item, completed: updatedTask.completed } : item),
+      );
+    } catch (error) {
+      reportRequestError(error);
     }
   }
 
-  async function deleteTask(id: string | number) {
-    setTasks((current) => current.filter((task) => task.id !== id));
-    if (typeof id === "number") {
-      await fetch(`${API_BASE}/api/tasks/${id}`, { method: "DELETE" }).catch(() => undefined);
+  async function deleteTask(id: number) {
+    try {
+      await apiRequest<void>(`tasks/${id}`, { method: "DELETE" });
+      setTasks((current) => current.filter((task) => task.id !== id));
+    } catch (error) {
+      reportRequestError(error);
     }
   }
 
@@ -161,26 +150,29 @@ export default function TaskMatePage() {
     setEditingTitle(task.title);
   }
 
-  async function saveEdit(event: FormEvent<HTMLFormElement>, id: string | number) {
+  async function saveEdit(event: FormEvent<HTMLFormElement>, id: number) {
     event.preventDefault();
     const cleanTitle = editingTitle.trim();
     if (!cleanTitle) return;
-    setTasks((current) =>
-      current.map((task) => task.id === id ? { ...task, title: cleanTitle } : task),
-    );
-    setEditingId(null);
-    setEditingTitle("");
 
-    if (typeof id === "number") {
-      await fetch(`${API_BASE}/api/tasks/${id}`, {
+    try {
+      const updatedTask = await apiRequest<ApiTask>(`tasks/${id}`, {
         method: "PATCH",
-        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ title: cleanTitle }),
-      }).catch(() => undefined);
+      });
+      setTasks((current) =>
+        current.map((task) => task.id === id ? { ...task, title: updatedTask.title } : task),
+      );
+      setEditingId(null);
+      setEditingTitle("");
+    } catch (error) {
+      reportRequestError(error);
     }
   }
 
-  if (!authenticated) return null;
+  if (!authenticated) {
+    return message ? <main className="task-page"><p className="auth-message" role="alert">{message}</p></main> : null;
+  }
 
   return (
     <main className="task-page">
@@ -244,6 +236,7 @@ export default function TaskMatePage() {
               Add Task
             </button>
           </form>
+          {message && <p className="auth-message" role="alert">{message}</p>}
 
           <div className="filter-tabs" role="tablist" aria-label="Filter tasks">
             {(["all", "open", "completed"] as Filter[]).map((option) => (

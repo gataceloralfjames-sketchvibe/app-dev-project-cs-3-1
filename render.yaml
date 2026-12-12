@@ -18,6 +18,10 @@ services:
         value: production
       - key: APP_DEBUG
         value: false
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: info
       - key: APP_KEY
         generateValue: true
       - key: APP_URL
@@ -37,14 +41,14 @@ services:
       - key: CACHE_STORE
         value: database
       - key: QUEUE_CONNECTION
-        value: database
+        value: sync
   - type: web
     name: taskmate-web
     runtime: node
     rootDir: frontend
-    buildCommand: npm install && npm run build
+    buildCommand: npm ci && npm run build
     startCommand: npm start
     healthCheckPath: /
     envVars:
-      - key: NEXT_PUBLIC_API_URL
+      - key: API_URL
         sync: false

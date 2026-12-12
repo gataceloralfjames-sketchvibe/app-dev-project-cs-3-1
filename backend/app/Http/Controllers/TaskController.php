@@ -3,15 +3,15 @@
 namespace App\Http\Controllers;
 
 use App\Models\Task;
-use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class TaskController extends Controller
 {
-    public function index(): JsonResponse
+    public function index(Request $request): JsonResponse
     {
         return response()->json(
-            Task::query()->latest()->get()
+            $request->user()->tasks()->latest()->get()
         );
     }
 
@@ -22,7 +22,7 @@ class TaskController extends Controller
             'completed' => ['sometimes', 'boolean'],
         ]);
 
-        $task = Task::create([
+        $task = $request->user()->tasks()->create([
             'title' => trim($validated['title']),
             'completed' => $validated['completed'] ?? false,
         ]);
@@ -32,6 +32,7 @@ class TaskController extends Controller
 
     public function update(Request $request, Task $task): JsonResponse
     {
+        $task = $request->user()->tasks()->findOrFail($task->getKey());
         $validated = $request->validate([
             'title' => ['sometimes', 'required', 'string', 'max:120'],
             'completed' => ['sometimes', 'boolean'],
@@ -46,8 +47,9 @@ class TaskController extends Controller
         return response()->json($task);
     }
 
-    public function destroy(Task $task): JsonResponse
+    public function destroy(Request $request, Task $task): JsonResponse
     {
+        $task = $request->user()->tasks()->findOrFail($task->getKey());
         $task->delete();
 
         return response()->json(null, 204);

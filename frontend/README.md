@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TaskMate
 
-## Getting Started
+TaskMate uses a Next.js frontend and a Laravel API. Browser requests go through
+the frontend's same-origin `/api` route handler. The handler keeps the
+Sanctum token in an HttpOnly cookie and forwards authenticated requests to
+Laravel; do not expose the backend token to browser JavaScript.
 
-First, run the development server:
+## Local development
+
+Start the Laravel API from `backend`:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+composer install
+php artisan key:generate
+php artisan migrate
+php artisan serve
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+In another terminal, start the frontend from `frontend`:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm ci
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The local frontend API proxy uses `http://127.0.0.1:8000` by default. To use
+another backend address, set `API_URL` in the frontend runtime environment.
 
-## Learn More
+## Deploy with Render
 
-To learn more about Next.js, take a look at the following resources:
+Create a Blueprint using the repository's root `render.yaml`. Set the
+`sync: false` values to the actual service URLs:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Backend `APP_URL`: the public HTTPS URL of `taskmate-api`.
+- Backend `CORS_ALLOWED_ORIGINS`: the public HTTPS URL of `taskmate-web`.
+- Frontend `API_URL`: the backend URL reachable by the frontend service.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Render generates `APP_KEY` and supplies the Postgres connection string. Keep
+`APP_DEBUG` disabled and use HTTPS for public traffic. The frontend's `API_URL`
+is server-side only; do not rename it to `NEXT_PUBLIC_API_URL`.
 
-## Deploy on Vercel
+Before using this with real users, configure email verification and password
+recovery, establish database backups/retention, and add production monitoring.
+Those operational features are not included yet.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The task ownership migration leaves any pre-existing tasks unassigned rather
+than exposing shared tasks to every account. If the deployed database already
+contains tasks, back it up and assign those records to the appropriate users
+before deploying this change.

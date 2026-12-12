@@ -3,26 +3,57 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-
-const USER_STORAGE_KEY = "taskmate.user";
+import { apiRequest, ApiError, type ApiUser } from "../lib/api";
 
 export default function NavBar() {
   const router = useRouter();
   const pathname = usePathname();
   const [authenticated, setAuthenticated] = useState(false);
+  const [userName, setUserName] = useState("");
+  const [message, setMessage] = useState("");
+  const [signingOut, setSigningOut] = useState(false);
 
   useEffect(() => {
-    const frame = window.requestAnimationFrame(() => {
-      setAuthenticated(Boolean(window.localStorage.getItem(USER_STORAGE_KEY)));
-    });
-    return () => window.cancelAnimationFrame(frame);
+    let active = true;
+    apiRequest<{ user: ApiUser }>("user")
+      .then(({ user }) => {
+        if (active) {
+          setAuthenticated(true);
+          setUserName(user.name);
+        }
+      })
+      .catch((error: unknown) => {
+        if (active && error instanceof ApiError && error.status === 401) {
+          setAuthenticated(false);
+          setUserName("");
+        }
+      });
+
+    return () => {
+      active = false;
+    };
   }, [pathname]);
 
-  function signOut() {
-    window.localStorage.removeItem(USER_STORAGE_KEY);
-    setAuthenticated(false);
-    router.replace("/login");
-    router.refresh();
+  async function signOut() {
+    setSigningOut(true);
+    setMessage("");
+    try {
+      await apiRequest<void>("logout", { method: "POST" });
+      setAuthenticated(false);
+      setUserName("");
+      router.replace("/login");
+      router.refresh();
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 401) {
+        setAuthenticated(false);
+        setUserName("");
+        router.replace("/login");
+      } else {
+        setMessage("Could not sign out. Please try again.");
+      }
+    } finally {
+      setSigningOut(false);
+    }
   }
 
   return (
@@ -41,7 +72,12 @@ export default function NavBar() {
         {!authenticated && <Link href="/login" className="nav-link">Sign in</Link>}
         {!authenticated && <Link href="/register" className="nav-link">Register</Link>}
       </nav>
-      {authenticated && <button className="profile profile-button" type="button" onClick={signOut} aria-label="Sign out" title="Sign out">JD</button>}
+      {authenticated && (
+        <button className="profile profile-button" type="button" onClick={signOut} disabled={signingOut} aria-label="Sign out" title="Sign out">
+          {userName.split(/\s+/).map((part) => part[0]).join("").slice(0, 2).toUpperCase()}
+        </button>
+      )}
+      {message && <span className="auth-message" role="alert">{message}</span>}
     </header>
   );
 }

@@ -1,6 +1,9 @@
 .env
+.env.*
 .git
 .gitignore
+auth.json
+database/*.sqlite
 node_modules
 vendor
 storage/logs/*

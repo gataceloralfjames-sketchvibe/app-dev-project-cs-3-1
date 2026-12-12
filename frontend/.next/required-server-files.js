@@ -337,6 +337,7 @@ self.__SERVER_FILES_MANIFEST={
     "configFileName": "next.config.ts",
     "partialPrefetching": true,
     "turbopack": {
+      "root": "C:\\Users\\admin\\OneDrive\\Documents\\BSCS 3-1-project\\frontend",
       "rules": {
         "*.css": {
           "loaders": [
@@ -344,8 +345,7 @@ self.__SERVER_FILES_MANIFEST={
           ],
           "as": "*.css"
         }
-      },
-      "root": "C:\\Users\\admin\\OneDrive\\Documents\\BSCS 3-1-project\\frontend"
+      }
     },
     "repoRoot": "C:\\Users\\admin\\OneDrive\\Documents\\BSCS 3-1-project\\frontend",
     "distDirRoot": ".next"
