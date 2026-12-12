@@ -63,7 +63,34 @@ function isAllowedEndpoint(path: string[], method: string): boolean {
   }
   if (endpoint === "user" && method === "GET") return true;
   if (endpoint === "tasks" && (method === "GET" || method === "POST")) return true;
+  if (endpoint === "ai/plan" && method === "POST") return true;
   return /^tasks\/\d+$/.test(endpoint) && (method === "PATCH" || method === "DELETE");
+}
+
+function isSameOriginRequest(request: Request, originHeader: string | null): boolean {
+  if (!originHeader) return false;
+
+  let origin: URL;
+  try {
+    origin = new URL(originHeader);
+  } catch {
+    return false;
+  }
+
+  if ((origin.protocol !== "http:" && origin.protocol !== "https:") || origin.origin !== originHeader) {
+    return false;
+  }
+
+  const forwardedHost = request.headers.get("x-forwarded-host")?.split(",")[0].trim();
+  const requestHost = forwardedHost || request.headers.get("host");
+  const forwardedProtocol = request.headers.get("x-forwarded-proto")?.split(",")[0].trim();
+  const requestProtocol = forwardedProtocol
+    ? `${forwardedProtocol.toLowerCase()}:`
+    : new URL(request.url).protocol;
+
+  return requestHost !== null
+    && origin.host.toLowerCase() === requestHost.toLowerCase()
+    && origin.protocol === requestProtocol;
 }
 
 async function handle(request: Request, context: RouteContext): Promise<NextResponse> {
@@ -75,8 +102,7 @@ async function handle(request: Request, context: RouteContext): Promise<NextResp
   }
 
   if (method !== "GET") {
-    const origin = request.headers.get("origin");
-    if (!origin || origin !== new URL(request.url).origin) {
+    if (!isSameOriginRequest(request, request.headers.get("origin"))) {
       return jsonError("Cross-origin requests are not allowed.", 403);
     }
   }

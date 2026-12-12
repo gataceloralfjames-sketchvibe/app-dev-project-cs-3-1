@@ -4,11 +4,15 @@ export type ApiUser = {
   email: string;
 };
 
+export type TaskPriority = "low" | "medium" | "high";
+
 export type ApiTask = {
   id: number;
   title: string;
   completed: boolean;
   created_at: string;
+  priority: TaskPriority;
+  due_date: string | null;
 };
 
 export class ApiError extends Error {

@@ -586,6 +586,142 @@ button, a {
   font-size: 11px;
 }
 
+.ai-planner {
+  background: linear-gradient(135deg, #f8fbff, #fff);
+  border: 1px solid #dbe7fb;
+  border-radius: 12px;
+  margin-bottom: 22px;
+  padding: 20px;
+}
+
+.ai-planner-heading {
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  display: flex;
+}
+
+.ai-planner-heading h2 {
+  letter-spacing: -.3px;
+  margin: 0;
+  font-size: 18px;
+}
+
+.ai-planner-form {
+  gap: 8px;
+  display: grid;
+}
+
+.ai-planner-form > label, .suggestion-card label {
+  color: #69758a;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.ai-planner-form textarea {
+  resize: vertical;
+  border: 1px solid var(--line);
+  width: 100%;
+  min-height: 78px;
+  color: var(--ink);
+  border-radius: 8px;
+  outline: 0;
+  padding: 10px 12px;
+}
+
+.ai-planner-form textarea:focus, .ai-planner-actions input:focus, .suggestion-card input:focus, .suggestion-card select:focus {
+  border-color: var(--blue);
+  outline: 0;
+  box-shadow: 0 0 0 3px #dbeafe;
+}
+
+.ai-planner-actions {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 10px;
+  display: grid;
+}
+
+.ai-planner-actions label {
+  color: #69758a;
+  grid-area: 1 / 1;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.ai-planner-actions input {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  grid-area: 2 / 1;
+  height: 42px;
+  padding: 0 10px;
+}
+
+.ai-planner-actions .primary-button {
+  grid-area: 2 / 2;
+  padding: 0 16px;
+}
+
+.ai-privacy-note {
+  color: #8a94a5;
+  margin: 10px 0 0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.suggestion-list {
+  gap: 10px;
+  margin-top: 14px;
+  display: grid;
+}
+
+.suggestion-card {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 9px;
+  gap: 7px;
+  padding: 12px;
+  display: grid;
+}
+
+.suggestion-card > input, .suggestion-fields input, .suggestion-fields select {
+  border: 1px solid var(--line);
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  color: var(--ink);
+  background: #fff;
+  border-radius: 7px;
+  padding: 0 9px;
+}
+
+.suggestion-title-label {
+  margin-bottom: -2px;
+}
+
+.suggestion-fields {
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  gap: 10px;
+  display: grid;
+}
+
+.suggestion-fields label {
+  gap: 6px;
+  display: grid;
+}
+
+.suggestion-fields .save-button {
+  white-space: nowrap;
+  height: 38px;
+  padding: 0 12px;
+}
+
+.save-button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
 .task-form {
   border: 1px solid var(--line);
   background: #fff;
@@ -679,6 +815,39 @@ button, a {
 
 .task-item:last-child {
   border-bottom: 0;
+}
+
+.task-copy {
+  gap: 4px;
+  min-width: 0;
+  display: grid;
+}
+
+.task-meta {
+  color: #8a94a5;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  display: flex;
+}
+
+.priority-badge {
+  color: #69758a;
+  text-transform: capitalize;
+  background: #edf1f6;
+  border-radius: 999px;
+  width: max-content;
+  padding: 2px 7px;
+}
+
+.priority-high {
+  color: #be123c;
+  background: #fff1f2;
+}
+
+.priority-low {
+  color: #047857;
+  background: #ecfdf5;
 }
 
 .task-check {
@@ -1013,6 +1182,38 @@ button, a {
 
   .task-summary div {
     min-width: 68px;
+  }
+
+  .ai-planner {
+    padding: 16px;
+  }
+
+  .ai-planner-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .ai-planner-actions label, .ai-planner-actions input, .ai-planner-actions .primary-button {
+    grid-column: 1;
+  }
+
+  .ai-planner-actions label {
+    grid-row: 1;
+  }
+
+  .ai-planner-actions input {
+    grid-row: 2;
+  }
+
+  .ai-planner-actions .primary-button {
+    grid-row: 3;
+  }
+
+  .suggestion-fields {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .suggestion-fields .save-button {
+    grid-column: 1 / -1;
   }
 
   .task-form {

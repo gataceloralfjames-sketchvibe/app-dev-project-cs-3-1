@@ -1,9 +1,11 @@
-{"timestamp":"00:00:03.225","source":"Server","level":"LOG","message":"- Cache Components enabled"}
-{"timestamp":"00:00:03.227","source":"Server","level":"LOG","message":"- Partial Prefetching enabled"}
-{"timestamp":"00:00:03.228","source":"Server","level":"LOG","message":"- Experiments (use with caution):"}
-{"timestamp":"00:00:03.231","source":"Server","level":"LOG","message":"  ✓ agentFeedback"}
-{"timestamp":"00:00:03.232","source":"Server","level":"LOG","message":""}
-{"timestamp":"00:00:28.475","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"00:00:33.154","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"00:00:46.979","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"00:01:06.210","source":"Server","level":"LOG","message":"✓ Compiled in 195ms"}
+{"timestamp":"00:00:32.019","source":"Server","level":"LOG","message":"- Cache Components enabled"}
+{"timestamp":"00:00:32.022","source":"Server","level":"LOG","message":"- Partial Prefetching enabled"}
+{"timestamp":"00:00:32.023","source":"Server","level":"LOG","message":"- Experiments (use with caution):"}
+{"timestamp":"00:00:32.024","source":"Server","level":"LOG","message":"  ✓ agentFeedback"}
+{"timestamp":"00:00:32.024","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:00:35.146","source":"Server","level":"LOG","message":"○ Compiling / ..."}
+{"timestamp":"00:02:54.925","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:02:58.023","source":"Server","level":"LOG","message":"○ Compiling /api/[...path] ..."}
+{"timestamp":"00:05:57.192","source":"Server","level":"ERROR","message":"API proxy request failed. TimeoutError: The operation was aborted due to timeout"}
+{"timestamp":"00:16:15.375","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:16:20.572","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}

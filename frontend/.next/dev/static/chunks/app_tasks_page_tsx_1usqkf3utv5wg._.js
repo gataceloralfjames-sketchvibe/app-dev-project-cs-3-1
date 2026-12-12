@@ -6,18 +6,16 @@ __turbopack_context__.s([
     "default",
     ()=>TaskMatePage
 ]);
-var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$build$2f$polyfills$2f$process$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = /*#__PURE__*/ __turbopack_context__.i("[project]/node_modules/next/dist/build/polyfills/process.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/jsx-dev-runtime.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/navigation.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/app/lib/api.ts [app-client] (ecmascript)");
 ;
 var _s = __turbopack_context__.k.signature();
 "use client";
 ;
 ;
-const STORAGE_KEY = "taskmate.tasks";
-const USER_STORAGE_KEY = "taskmate.user";
-const API_BASE = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$build$2f$polyfills$2f$process$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+;
 function TaskMatePage() {
     _s();
     const router = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRouter"])();
@@ -28,25 +26,36 @@ function TaskMatePage() {
     const [editingTitle, setEditingTitle] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])("");
     const [loaded, setLoaded] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     const [authenticated, setAuthenticated] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    const [message, setMessage] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])("");
+    const [goal, setGoal] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])("");
+    const [targetDate, setTargetDate] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])("");
+    const [suggestions, setSuggestions] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])([]);
+    const [planning, setPlanning] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    const [addingSuggestionId, setAddingSuggestionId] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(null);
+    const [plannerMessage, setPlannerMessage] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])("");
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
         "TaskMatePage.useEffect": ()=>{
-            const savedUser = window.localStorage.getItem(USER_STORAGE_KEY);
-            if (!savedUser) {
-                router.replace("/login");
-                return;
-            }
-            try {
-                JSON.parse(savedUser);
-                const frame = window.requestAnimationFrame({
-                    "TaskMatePage.useEffect.frame": ()=>setAuthenticated(true)
-                }["TaskMatePage.useEffect.frame"]);
-                return ({
-                    "TaskMatePage.useEffect": ()=>window.cancelAnimationFrame(frame)
-                })["TaskMatePage.useEffect"];
-            } catch  {
-                window.localStorage.removeItem(USER_STORAGE_KEY);
-                router.replace("/login");
-            }
+            let active = true;
+            (0, __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["apiRequest"])("user").then({
+                "TaskMatePage.useEffect": ()=>{
+                    if (active) setAuthenticated(true);
+                }
+            }["TaskMatePage.useEffect"]).catch({
+                "TaskMatePage.useEffect": (error)=>{
+                    if (!active) return;
+                    if (error instanceof __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["ApiError"] && error.status === 401) {
+                        router.replace("/login");
+                    } else {
+                        setMessage("Unable to verify your sign-in. Please try again.");
+                        setLoaded(true);
+                    }
+                }
+            }["TaskMatePage.useEffect"]);
+            return ({
+                "TaskMatePage.useEffect": ()=>{
+                    active = false;
+                }
+            })["TaskMatePage.useEffect"];
         }
     }["TaskMatePage.useEffect"], [
         router
@@ -57,22 +66,26 @@ function TaskMatePage() {
             let active = true;
             async function loadTasks() {
                 try {
-                    const response = await fetch(`${API_BASE}/api/tasks`);
-                    if (!response.ok) throw new Error("Could not load tasks");
-                    const serverTasks = await response.json();
+                    const serverTasks = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["apiRequest"])("tasks");
                     if (active) {
                         setTasks(serverTasks.map({
                             "TaskMatePage.useEffect.loadTasks": (task)=>({
                                     id: task.id,
                                     title: task.title,
                                     completed: task.completed,
-                                    createdAt: new Date(task.created_at).getTime()
+                                    createdAt: new Date(task.created_at).getTime(),
+                                    priority: task.priority,
+                                    dueDate: task.due_date
                                 })
                         }["TaskMatePage.useEffect.loadTasks"]));
                     }
-                } catch  {
-                    const saved = window.localStorage.getItem(STORAGE_KEY);
-                    if (active) setTasks(saved ? JSON.parse(saved) : []);
+                } catch (error) {
+                    if (!active) return;
+                    if (error instanceof __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["ApiError"] && error.status === 401) {
+                        router.replace("/login");
+                    } else {
+                        setMessage(error instanceof Error ? error.message : "Could not load tasks.");
+                    }
                 } finally{
                     if (active) setLoaded(true);
                 }
@@ -85,16 +98,8 @@ function TaskMatePage() {
             })["TaskMatePage.useEffect"];
         }
     }["TaskMatePage.useEffect"], [
-        authenticated
-    ]);
-    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
-        "TaskMatePage.useEffect": ()=>{
-            if (loaded && authenticated) window.localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
-        }
-    }["TaskMatePage.useEffect"], [
-        tasks,
-        loaded,
-        authenticated
+        authenticated,
+        router
     ]);
     const completedCount = tasks.filter((task)=>task.completed).length;
     const openCount = tasks.length - completedCount;
@@ -103,68 +108,139 @@ function TaskMatePage() {
         if (filter === "completed") return task.completed;
         return true;
     });
+    function reportRequestError(error) {
+        if (error instanceof __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["ApiError"] && error.status === 401) {
+            router.replace("/login");
+            return;
+        }
+        setMessage(error instanceof Error ? error.message : "The request could not be completed.");
+    }
     async function addTask(event) {
         event.preventDefault();
         const cleanTitle = title.trim();
         if (!cleanTitle) return;
-        const localTask = {
-            id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
-            title: cleanTitle,
-            completed: false,
-            createdAt: Date.now()
-        };
-        setTasks((current)=>[
-                localTask,
-                ...current
-            ]);
-        setTitle("");
         try {
-            const response = await fetch(`${API_BASE}/api/tasks`, {
+            const savedTask = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["apiRequest"])("tasks", {
                 method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
                 body: JSON.stringify({
                     title: cleanTitle
                 })
             });
-            if (!response.ok) throw new Error("Could not create task");
-            const savedTask = await response.json();
-            setTasks((current)=>current.map((task)=>task.id === localTask.id ? {
+            setTasks((current)=>[
+                    {
                         id: savedTask.id,
                         title: savedTask.title,
                         completed: savedTask.completed,
-                        createdAt: new Date(savedTask.created_at).getTime()
-                    } : task));
-        } catch  {
-        // The task remains available in local state and browser storage.
+                        createdAt: new Date(savedTask.created_at).getTime(),
+                        priority: savedTask.priority,
+                        dueDate: savedTask.due_date
+                    },
+                    ...current
+                ]);
+            setTitle("");
+        } catch (error) {
+            reportRequestError(error);
+        }
+    }
+    async function createPlan(event) {
+        event.preventDefault();
+        setPlanning(true);
+        setPlannerMessage("");
+        setSuggestions([]);
+        try {
+            const result = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["apiRequest"])("ai/plan", {
+                method: "POST",
+                body: JSON.stringify({
+                    goal: goal.trim(),
+                    target_date: targetDate || null
+                })
+            });
+            setSuggestions(result.suggestions.map((suggestion)=>({
+                    id: crypto.randomUUID(),
+                    title: suggestion.title,
+                    priority: suggestion.priority,
+                    dueDate: suggestion.due_date ?? ""
+                })));
+            setPlannerMessage("Review and edit suggestions before adding them to your tasks.");
+        } catch (error) {
+            if (error instanceof __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["ApiError"] && error.status === 401) {
+                router.replace("/login");
+            } else {
+                setPlannerMessage(error instanceof Error ? error.message : "Could not create a plan.");
+            }
+        } finally{
+            setPlanning(false);
+        }
+    }
+    function updateSuggestion(id, updates) {
+        setSuggestions((current)=>current.map((suggestion)=>suggestion.id === id ? {
+                    ...suggestion,
+                    ...updates
+                } : suggestion));
+    }
+    async function addSuggestion(suggestion) {
+        const cleanTitle = suggestion.title.trim();
+        if (!cleanTitle || addingSuggestionId) return;
+        setAddingSuggestionId(suggestion.id);
+        setPlannerMessage("");
+        try {
+            const savedTask = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["apiRequest"])("tasks", {
+                method: "POST",
+                body: JSON.stringify({
+                    title: cleanTitle,
+                    priority: suggestion.priority,
+                    due_date: suggestion.dueDate || null
+                })
+            });
+            setTasks((current)=>[
+                    {
+                        id: savedTask.id,
+                        title: savedTask.title,
+                        completed: savedTask.completed,
+                        createdAt: new Date(savedTask.created_at).getTime(),
+                        priority: savedTask.priority,
+                        dueDate: savedTask.due_date
+                    },
+                    ...current
+                ]);
+            setSuggestions((current)=>current.filter((item)=>item.id !== suggestion.id));
+            setPlannerMessage("Task added.");
+        } catch (error) {
+            if (error instanceof __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["ApiError"] && error.status === 401) {
+                router.replace("/login");
+            } else {
+                setPlannerMessage(error instanceof Error ? error.message : "Could not add this task.");
+            }
+        } finally{
+            setAddingSuggestionId(null);
         }
     }
     async function toggleTask(id) {
         const task = tasks.find((item)=>item.id === id);
         if (!task) return;
-        setTasks((current)=>current.map((task)=>task.id === id ? {
-                    ...task,
-                    completed: !task.completed
-                } : task));
-        if (typeof id === "number") {
-            await fetch(`${API_BASE}/api/tasks/${id}`, {
+        try {
+            const updatedTask = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["apiRequest"])(`tasks/${id}`, {
                 method: "PATCH",
-                headers: {
-                    "Content-Type": "application/json"
-                },
                 body: JSON.stringify({
                     completed: !task.completed
                 })
-            }).catch(()=>undefined);
+            });
+            setTasks((current)=>current.map((item)=>item.id === id ? {
+                        ...item,
+                        completed: updatedTask.completed
+                    } : item));
+        } catch (error) {
+            reportRequestError(error);
         }
     }
     async function deleteTask(id) {
-        setTasks((current)=>current.filter((task)=>task.id !== id));
-        if (typeof id === "number") {
-            await fetch(`${API_BASE}/api/tasks/${id}`, {
+        try {
+            await (0, __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["apiRequest"])(`tasks/${id}`, {
                 method: "DELETE"
-            }).catch(()=>undefined);
+            });
+            setTasks((current)=>current.filter((task)=>task.id !== id));
+        } catch (error) {
+            reportRequestError(error);
         }
     }
     function beginEdit(task) {
@@ -175,25 +251,41 @@ function TaskMatePage() {
         event.preventDefault();
         const cleanTitle = editingTitle.trim();
         if (!cleanTitle) return;
-        setTasks((current)=>current.map((task)=>task.id === id ? {
-                    ...task,
-                    title: cleanTitle
-                } : task));
-        setEditingId(null);
-        setEditingTitle("");
-        if (typeof id === "number") {
-            await fetch(`${API_BASE}/api/tasks/${id}`, {
+        try {
+            const updatedTask = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["apiRequest"])(`tasks/${id}`, {
                 method: "PATCH",
-                headers: {
-                    "Content-Type": "application/json"
-                },
                 body: JSON.stringify({
                     title: cleanTitle
                 })
-            }).catch(()=>undefined);
+            });
+            setTasks((current)=>current.map((task)=>task.id === id ? {
+                        ...task,
+                        title: updatedTask.title
+                    } : task));
+            setEditingId(null);
+            setEditingTitle("");
+        } catch (error) {
+            reportRequestError(error);
         }
     }
-    if (!authenticated) return null;
+    if (!authenticated) {
+        return message ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
+            className: "task-page",
+            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                className: "auth-message",
+                role: "alert",
+                children: message
+            }, void 0, false, {
+                fileName: "[project]/app/tasks/page.tsx",
+                lineNumber: 267,
+                columnNumber: 50
+            }, this)
+        }, void 0, false, {
+            fileName: "[project]/app/tasks/page.tsx",
+            lineNumber: 267,
+            columnNumber: 22
+        }, this) : null;
+    }
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
         className: "task-page",
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -210,7 +302,7 @@ function TaskMatePage() {
                                     children: "Workspace"
                                 }, void 0, false, {
                                     fileName: "[project]/app/tasks/page.tsx",
-                                    lineNumber: 190,
+                                    lineNumber: 275,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -231,24 +323,24 @@ function TaskMatePage() {
                                                     strokeLinecap: "round"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/tasks/page.tsx",
-                                                    lineNumber: 193,
+                                                    lineNumber: 278,
                                                     columnNumber: 54
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/app/tasks/page.tsx",
-                                                lineNumber: 193,
+                                                lineNumber: 278,
                                                 columnNumber: 17
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/app/tasks/page.tsx",
-                                            lineNumber: 192,
+                                            lineNumber: 277,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                             children: "All Tasks"
                                         }, void 0, false, {
                                             fileName: "[project]/app/tasks/page.tsx",
-                                            lineNumber: 195,
+                                            lineNumber: 280,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -256,13 +348,13 @@ function TaskMatePage() {
                                             children: tasks.length
                                         }, void 0, false, {
                                             fileName: "[project]/app/tasks/page.tsx",
-                                            lineNumber: 196,
+                                            lineNumber: 281,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/tasks/page.tsx",
-                                    lineNumber: 191,
+                                    lineNumber: 276,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -285,7 +377,7 @@ function TaskMatePage() {
                                                         strokeWidth: "2"
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/tasks/page.tsx",
-                                                        lineNumber: 200,
+                                                        lineNumber: 285,
                                                         columnNumber: 54
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
@@ -295,25 +387,25 @@ function TaskMatePage() {
                                                         strokeLinecap: "round"
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/tasks/page.tsx",
-                                                        lineNumber: 200,
+                                                        lineNumber: 285,
                                                         columnNumber: 124
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/app/tasks/page.tsx",
-                                                lineNumber: 200,
+                                                lineNumber: 285,
                                                 columnNumber: 17
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/app/tasks/page.tsx",
-                                            lineNumber: 199,
+                                            lineNumber: 284,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                             children: "In Progress"
                                         }, void 0, false, {
                                             fileName: "[project]/app/tasks/page.tsx",
-                                            lineNumber: 202,
+                                            lineNumber: 287,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -321,13 +413,13 @@ function TaskMatePage() {
                                             children: openCount
                                         }, void 0, false, {
                                             fileName: "[project]/app/tasks/page.tsx",
-                                            lineNumber: 203,
+                                            lineNumber: 288,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/tasks/page.tsx",
-                                    lineNumber: 198,
+                                    lineNumber: 283,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -350,7 +442,7 @@ function TaskMatePage() {
                                                         strokeWidth: "2"
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/tasks/page.tsx",
-                                                        lineNumber: 207,
+                                                        lineNumber: 292,
                                                         columnNumber: 54
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
@@ -361,25 +453,25 @@ function TaskMatePage() {
                                                         strokeLinejoin: "round"
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/tasks/page.tsx",
-                                                        lineNumber: 207,
+                                                        lineNumber: 292,
                                                         columnNumber: 124
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/app/tasks/page.tsx",
-                                                lineNumber: 207,
+                                                lineNumber: 292,
                                                 columnNumber: 17
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/app/tasks/page.tsx",
-                                            lineNumber: 206,
+                                            lineNumber: 291,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                             children: "Completed"
                                         }, void 0, false, {
                                             fileName: "[project]/app/tasks/page.tsx",
-                                            lineNumber: 209,
+                                            lineNumber: 294,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -387,19 +479,19 @@ function TaskMatePage() {
                                             children: completedCount
                                         }, void 0, false, {
                                             fileName: "[project]/app/tasks/page.tsx",
-                                            lineNumber: 210,
+                                            lineNumber: 295,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/tasks/page.tsx",
-                                    lineNumber: 205,
+                                    lineNumber: 290,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/tasks/page.tsx",
-                            lineNumber: 189,
+                            lineNumber: 274,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -412,7 +504,7 @@ function TaskMatePage() {
                                             children: "Today's Progress"
                                         }, void 0, false, {
                                             fileName: "[project]/app/tasks/page.tsx",
-                                            lineNumber: 215,
+                                            lineNumber: 300,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
@@ -422,13 +514,13 @@ function TaskMatePage() {
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/tasks/page.tsx",
-                                            lineNumber: 216,
+                                            lineNumber: 301,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/tasks/page.tsx",
-                                    lineNumber: 214,
+                                    lineNumber: 299,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -439,24 +531,24 @@ function TaskMatePage() {
                                         }
                                     }, void 0, false, {
                                         fileName: "[project]/app/tasks/page.tsx",
-                                        lineNumber: 218,
+                                        lineNumber: 303,
                                         columnNumber: 45
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/app/tasks/page.tsx",
-                                    lineNumber: 218,
+                                    lineNumber: 303,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/tasks/page.tsx",
-                            lineNumber: 213,
+                            lineNumber: 298,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/app/tasks/page.tsx",
-                    lineNumber: 188,
+                    lineNumber: 273,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -472,20 +564,20 @@ function TaskMatePage() {
                                             children: "My workspace"
                                         }, void 0, false, {
                                             fileName: "[project]/app/tasks/page.tsx",
-                                            lineNumber: 225,
+                                            lineNumber: 310,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
                                             children: filter === "all" ? "All Tasks" : filter === "open" ? "In Progress" : "Completed"
                                         }, void 0, false, {
                                             fileName: "[project]/app/tasks/page.tsx",
-                                            lineNumber: 226,
+                                            lineNumber: 311,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/tasks/page.tsx",
-                                    lineNumber: 224,
+                                    lineNumber: 309,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -498,20 +590,20 @@ function TaskMatePage() {
                                                     children: tasks.length
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/tasks/page.tsx",
-                                                    lineNumber: 229,
+                                                    lineNumber: 314,
                                                     columnNumber: 20
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                     children: "Total"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/tasks/page.tsx",
-                                                    lineNumber: 229,
+                                                    lineNumber: 314,
                                                     columnNumber: 51
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/tasks/page.tsx",
-                                            lineNumber: 229,
+                                            lineNumber: 314,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -520,32 +612,289 @@ function TaskMatePage() {
                                                     children: completedCount
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/tasks/page.tsx",
-                                                    lineNumber: 230,
+                                                    lineNumber: 315,
                                                     columnNumber: 20
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                     children: "Completed"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/tasks/page.tsx",
-                                                    lineNumber: 230,
+                                                    lineNumber: 315,
                                                     columnNumber: 53
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/tasks/page.tsx",
-                                            lineNumber: 230,
+                                            lineNumber: 315,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/tasks/page.tsx",
-                                    lineNumber: 228,
+                                    lineNumber: 313,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/tasks/page.tsx",
-                            lineNumber: 223,
+                            lineNumber: 308,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
+                            className: "ai-planner",
+                            "aria-labelledby": "ai-planner-title",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "ai-planner-heading",
+                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                className: "eyebrow",
+                                                children: "Gemini AI"
+                                            }, void 0, false, {
+                                                fileName: "[project]/app/tasks/page.tsx",
+                                                lineNumber: 322,
+                                                columnNumber: 17
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
+                                                id: "ai-planner-title",
+                                                children: "Plan a goal"
+                                            }, void 0, false, {
+                                                fileName: "[project]/app/tasks/page.tsx",
+                                                lineNumber: 323,
+                                                columnNumber: 17
+                                            }, this)
+                                        ]
+                                    }, void 0, true, {
+                                        fileName: "[project]/app/tasks/page.tsx",
+                                        lineNumber: 321,
+                                        columnNumber: 15
+                                    }, this)
+                                }, void 0, false, {
+                                    fileName: "[project]/app/tasks/page.tsx",
+                                    lineNumber: 320,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
+                                    className: "ai-planner-form",
+                                    onSubmit: createPlan,
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                            htmlFor: "goal",
+                                            children: "What do you want to accomplish?"
+                                        }, void 0, false, {
+                                            fileName: "[project]/app/tasks/page.tsx",
+                                            lineNumber: 327,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
+                                            id: "goal",
+                                            value: goal,
+                                            onChange: (event)=>setGoal(event.target.value),
+                                            placeholder: "For example: Prepare for my biology exam",
+                                            maxLength: 500,
+                                            minLength: 5,
+                                            required: true,
+                                            rows: 3
+                                        }, void 0, false, {
+                                            fileName: "[project]/app/tasks/page.tsx",
+                                            lineNumber: 328,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "ai-planner-actions",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                    htmlFor: "target-date",
+                                                    children: "Target date (optional)"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/app/tasks/page.tsx",
+                                                    lineNumber: 339,
+                                                    columnNumber: 17
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                                                    id: "target-date",
+                                                    type: "date",
+                                                    value: targetDate,
+                                                    min: new Date().toISOString().slice(0, 10),
+                                                    onChange: (event)=>setTargetDate(event.target.value)
+                                                }, void 0, false, {
+                                                    fileName: "[project]/app/tasks/page.tsx",
+                                                    lineNumber: 340,
+                                                    columnNumber: 17
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                    className: "primary-button",
+                                                    type: "submit",
+                                                    disabled: planning || goal.trim().length < 5,
+                                                    children: planning ? "Planning..." : "Suggest tasks"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/app/tasks/page.tsx",
+                                                    lineNumber: 347,
+                                                    columnNumber: 17
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/app/tasks/page.tsx",
+                                            lineNumber: 338,
+                                            columnNumber: 15
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/app/tasks/page.tsx",
+                                    lineNumber: 326,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                    className: "ai-privacy-note",
+                                    children: "Your goal is sent to Google Gemini to generate suggestions. Suggestions are not saved unless you add them."
+                                }, void 0, false, {
+                                    fileName: "[project]/app/tasks/page.tsx",
+                                    lineNumber: 352,
+                                    columnNumber: 13
+                                }, this),
+                                plannerMessage && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                    className: "auth-message",
+                                    role: "status",
+                                    children: plannerMessage
+                                }, void 0, false, {
+                                    fileName: "[project]/app/tasks/page.tsx",
+                                    lineNumber: 353,
+                                    columnNumber: 32
+                                }, this),
+                                suggestions.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "suggestion-list",
+                                    "aria-label": "Review AI suggestions",
+                                    children: suggestions.map((suggestion)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("article", {
+                                            className: "suggestion-card",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                    className: "suggestion-title-label",
+                                                    htmlFor: `suggestion-title-${suggestion.id}`,
+                                                    children: "Task title"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/app/tasks/page.tsx",
+                                                    lineNumber: 358,
+                                                    columnNumber: 21
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                                                    id: `suggestion-title-${suggestion.id}`,
+                                                    value: suggestion.title,
+                                                    onChange: (event)=>updateSuggestion(suggestion.id, {
+                                                            title: event.target.value
+                                                        }),
+                                                    maxLength: 120
+                                                }, void 0, false, {
+                                                    fileName: "[project]/app/tasks/page.tsx",
+                                                    lineNumber: 359,
+                                                    columnNumber: 21
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "suggestion-fields",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                            children: [
+                                                                "Priority",
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
+                                                                    value: suggestion.priority,
+                                                                    onChange: (event)=>{
+                                                                        const value = event.target.value;
+                                                                        if (value === "low" || value === "medium" || value === "high") {
+                                                                            updateSuggestion(suggestion.id, {
+                                                                                priority: value
+                                                                            });
+                                                                        }
+                                                                    },
+                                                                    children: [
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
+                                                                            value: "low",
+                                                                            children: "Low"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/app/tasks/page.tsx",
+                                                                            lineNumber: 377,
+                                                                            columnNumber: 27
+                                                                        }, this),
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
+                                                                            value: "medium",
+                                                                            children: "Medium"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/app/tasks/page.tsx",
+                                                                            lineNumber: 378,
+                                                                            columnNumber: 27
+                                                                        }, this),
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
+                                                                            value: "high",
+                                                                            children: "High"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/app/tasks/page.tsx",
+                                                                            lineNumber: 379,
+                                                                            columnNumber: 27
+                                                                        }, this)
+                                                                    ]
+                                                                }, void 0, true, {
+                                                                    fileName: "[project]/app/tasks/page.tsx",
+                                                                    lineNumber: 368,
+                                                                    columnNumber: 25
+                                                                }, this)
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/app/tasks/page.tsx",
+                                                            lineNumber: 366,
+                                                            columnNumber: 23
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                            children: [
+                                                                "Due date",
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                                                                    type: "date",
+                                                                    value: suggestion.dueDate,
+                                                                    min: new Date().toISOString().slice(0, 10),
+                                                                    onChange: (event)=>updateSuggestion(suggestion.id, {
+                                                                            dueDate: event.target.value
+                                                                        })
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/app/tasks/page.tsx",
+                                                                    lineNumber: 384,
+                                                                    columnNumber: 25
+                                                                }, this)
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/app/tasks/page.tsx",
+                                                            lineNumber: 382,
+                                                            columnNumber: 23
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                            type: "button",
+                                                            className: "save-button",
+                                                            disabled: !suggestion.title.trim() || addingSuggestionId !== null,
+                                                            onClick: ()=>void addSuggestion(suggestion),
+                                                            children: addingSuggestionId === suggestion.id ? "Adding..." : "Add task"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/app/tasks/page.tsx",
+                                                            lineNumber: 391,
+                                                            columnNumber: 23
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/app/tasks/page.tsx",
+                                                    lineNumber: 365,
+                                                    columnNumber: 21
+                                                }, this)
+                                            ]
+                                        }, suggestion.id, true, {
+                                            fileName: "[project]/app/tasks/page.tsx",
+                                            lineNumber: 357,
+                                            columnNumber: 19
+                                        }, this))
+                                }, void 0, false, {
+                                    fileName: "[project]/app/tasks/page.tsx",
+                                    lineNumber: 355,
+                                    columnNumber: 15
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/app/tasks/page.tsx",
+                            lineNumber: 319,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
@@ -560,7 +909,7 @@ function TaskMatePage() {
                                     maxLength: 120
                                 }, void 0, false, {
                                     fileName: "[project]/app/tasks/page.tsx",
-                                    lineNumber: 235,
+                                    lineNumber: 407,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -579,26 +928,35 @@ function TaskMatePage() {
                                                 strokeLinecap: "round"
                                             }, void 0, false, {
                                                 fileName: "[project]/app/tasks/page.tsx",
-                                                lineNumber: 243,
+                                                lineNumber: 415,
                                                 columnNumber: 71
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/app/tasks/page.tsx",
-                                            lineNumber: 243,
+                                            lineNumber: 415,
                                             columnNumber: 15
                                         }, this),
                                         "Add Task"
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/tasks/page.tsx",
-                                    lineNumber: 242,
+                                    lineNumber: 414,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/tasks/page.tsx",
-                            lineNumber: 234,
+                            lineNumber: 406,
                             columnNumber: 11
+                        }, this),
+                        message && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                            className: "auth-message",
+                            role: "alert",
+                            children: message
+                        }, void 0, false, {
+                            fileName: "[project]/app/tasks/page.tsx",
+                            lineNumber: 419,
+                            columnNumber: 23
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "filter-tabs",
@@ -617,12 +975,12 @@ function TaskMatePage() {
                                     children: option === "all" ? "All" : option === "open" ? "Open" : "Completed"
                                 }, option, false, {
                                     fileName: "[project]/app/tasks/page.tsx",
-                                    lineNumber: 250,
+                                    lineNumber: 423,
                                     columnNumber: 15
                                 }, this))
                         }, void 0, false, {
                             fileName: "[project]/app/tasks/page.tsx",
-                            lineNumber: 248,
+                            lineNumber: 421,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -634,12 +992,12 @@ function TaskMatePage() {
                                     children: "Loading tasks..."
                                 }, void 0, false, {
                                     fileName: "[project]/app/tasks/page.tsx",
-                                    lineNumber: 265,
+                                    lineNumber: 438,
                                     columnNumber: 44
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/app/tasks/page.tsx",
-                                lineNumber: 265,
+                                lineNumber: 438,
                                 columnNumber: 15
                             }, this) : visibleTasks.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "empty-state",
@@ -658,7 +1016,7 @@ function TaskMatePage() {
                                                     strokeLinecap: "round"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/tasks/page.tsx",
-                                                    lineNumber: 269,
+                                                    lineNumber: 442,
                                                     columnNumber: 56
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("rect", {
@@ -671,38 +1029,38 @@ function TaskMatePage() {
                                                     strokeWidth: "1.8"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/tasks/page.tsx",
-                                                    lineNumber: 269,
+                                                    lineNumber: 442,
                                                     columnNumber: 151
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/tasks/page.tsx",
-                                            lineNumber: 269,
+                                            lineNumber: 442,
                                             columnNumber: 19
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/app/tasks/page.tsx",
-                                        lineNumber: 268,
+                                        lineNumber: 441,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
                                         children: filter === "completed" ? "No completed tasks yet" : filter === "open" ? "Nothing left in progress" : "No tasks yet"
                                     }, void 0, false, {
                                         fileName: "[project]/app/tasks/page.tsx",
-                                        lineNumber: 271,
+                                        lineNumber: 444,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                         children: filter === "all" ? "Add your first task above to get started." : "Tasks will appear here when they match this view."
                                     }, void 0, false, {
                                         fileName: "[project]/app/tasks/page.tsx",
-                                        lineNumber: 272,
+                                        lineNumber: 445,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/app/tasks/page.tsx",
-                                lineNumber: 267,
+                                lineNumber: 440,
                                 columnNumber: 15
                             }, this) : visibleTasks.map((task)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("article", {
                                     className: `task-item ${task.completed ? "completed" : ""}`,
@@ -724,17 +1082,17 @@ function TaskMatePage() {
                                                     strokeLinejoin: "round"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/tasks/page.tsx",
-                                                    lineNumber: 283,
+                                                    lineNumber: 456,
                                                     columnNumber: 96
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/app/tasks/page.tsx",
-                                                lineNumber: 283,
+                                                lineNumber: 456,
                                                 columnNumber: 40
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/app/tasks/page.tsx",
-                                            lineNumber: 277,
+                                            lineNumber: 450,
                                             columnNumber: 19
                                         }, this),
                                         editingId === task.id ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
@@ -749,7 +1107,7 @@ function TaskMatePage() {
                                                     maxLength: 120
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/tasks/page.tsx",
-                                                    lineNumber: 288,
+                                                    lineNumber: 461,
                                                     columnNumber: 23
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -758,7 +1116,7 @@ function TaskMatePage() {
                                                     children: "Save"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/tasks/page.tsx",
-                                                    lineNumber: 295,
+                                                    lineNumber: 468,
                                                     columnNumber: 23
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -768,22 +1126,61 @@ function TaskMatePage() {
                                                     children: "Cancel"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/tasks/page.tsx",
-                                                    lineNumber: 296,
+                                                    lineNumber: 469,
                                                     columnNumber: 23
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/tasks/page.tsx",
-                                            lineNumber: 287,
+                                            lineNumber: 460,
                                             columnNumber: 21
                                         }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
                                             children: [
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "task-title",
-                                                    children: task.title
-                                                }, void 0, false, {
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "task-copy",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                            className: "task-title",
+                                                            children: task.title
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/app/tasks/page.tsx",
+                                                            lineNumber: 474,
+                                                            columnNumber: 25
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                            className: "task-meta",
+                                                            children: [
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                    className: `priority-badge priority-${task.priority}`,
+                                                                    children: [
+                                                                        task.priority,
+                                                                        " priority"
+                                                                    ]
+                                                                }, void 0, true, {
+                                                                    fileName: "[project]/app/tasks/page.tsx",
+                                                                    lineNumber: 476,
+                                                                    columnNumber: 27
+                                                                }, this),
+                                                                task.dueDate && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                    children: [
+                                                                        "Due ",
+                                                                        task.dueDate
+                                                                    ]
+                                                                }, void 0, true, {
+                                                                    fileName: "[project]/app/tasks/page.tsx",
+                                                                    lineNumber: 477,
+                                                                    columnNumber: 44
+                                                                }, this)
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/app/tasks/page.tsx",
+                                                            lineNumber: 475,
+                                                            columnNumber: 25
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
                                                     fileName: "[project]/app/tasks/page.tsx",
-                                                    lineNumber: 300,
+                                                    lineNumber: 473,
                                                     columnNumber: 23
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -806,17 +1203,17 @@ function TaskMatePage() {
                                                                     strokeLinejoin: "round"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/app/tasks/page.tsx",
-                                                                    lineNumber: 303,
+                                                                    lineNumber: 482,
                                                                     columnNumber: 83
                                                                 }, this)
                                                             }, void 0, false, {
                                                                 fileName: "[project]/app/tasks/page.tsx",
-                                                                lineNumber: 303,
+                                                                lineNumber: 482,
                                                                 columnNumber: 27
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/tasks/page.tsx",
-                                                            lineNumber: 302,
+                                                            lineNumber: 481,
                                                             columnNumber: 25
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -836,61 +1233,61 @@ function TaskMatePage() {
                                                                     strokeLinejoin: "round"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/app/tasks/page.tsx",
-                                                                    lineNumber: 306,
+                                                                    lineNumber: 485,
                                                                     columnNumber: 83
                                                                 }, this)
                                                             }, void 0, false, {
                                                                 fileName: "[project]/app/tasks/page.tsx",
-                                                                lineNumber: 306,
+                                                                lineNumber: 485,
                                                                 columnNumber: 27
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/tasks/page.tsx",
-                                                            lineNumber: 305,
+                                                            lineNumber: 484,
                                                             columnNumber: 25
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/app/tasks/page.tsx",
-                                                    lineNumber: 301,
+                                                    lineNumber: 480,
                                                     columnNumber: 23
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/tasks/page.tsx",
-                                            lineNumber: 299,
+                                            lineNumber: 472,
                                             columnNumber: 21
                                         }, this)
                                     ]
                                 }, task.id, true, {
                                     fileName: "[project]/app/tasks/page.tsx",
-                                    lineNumber: 276,
+                                    lineNumber: 449,
                                     columnNumber: 17
                                 }, this))
                         }, void 0, false, {
                             fileName: "[project]/app/tasks/page.tsx",
-                            lineNumber: 263,
+                            lineNumber: 436,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/app/tasks/page.tsx",
-                    lineNumber: 222,
+                    lineNumber: 307,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/app/tasks/page.tsx",
-            lineNumber: 187,
+            lineNumber: 272,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/app/tasks/page.tsx",
-        lineNumber: 186,
+        lineNumber: 271,
         columnNumber: 5
     }, this);
 }
-_s(TaskMatePage, "z13A15l8KHkwEC88WVLnQG94ioY=", false, function() {
+_s(TaskMatePage, "E6vKq5YEqcJTV+RrhxGrad/Gi5U=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRouter"]
     ];

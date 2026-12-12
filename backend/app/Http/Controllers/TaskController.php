@@ -20,11 +20,15 @@ class TaskController extends Controller
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:120'],
             'completed' => ['sometimes', 'boolean'],
+            'priority' => ['sometimes', 'in:low,medium,high'],
+            'due_date' => ['sometimes', 'nullable', 'date_format:Y-m-d', 'after_or_equal:today'],
         ]);
 
         $task = $request->user()->tasks()->create([
             'title' => trim($validated['title']),
             'completed' => $validated['completed'] ?? false,
+            'priority' => $validated['priority'] ?? 'medium',
+            'due_date' => $validated['due_date'] ?? null,
         ]);
 
         return response()->json($task, 201);
@@ -36,6 +40,8 @@ class TaskController extends Controller
         $validated = $request->validate([
             'title' => ['sometimes', 'required', 'string', 'max:120'],
             'completed' => ['sometimes', 'boolean'],
+            'priority' => ['sometimes', 'in:low,medium,high'],
+            'due_date' => ['sometimes', 'nullable', 'date_format:Y-m-d', 'after_or_equal:today'],
         ]);
 
         if (isset($validated['title'])) {

@@ -42,6 +42,10 @@ services:
         value: database
       - key: QUEUE_CONNECTION
         value: sync
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.6-flash
   - type: web
     name: taskmate-web
     runtime: node

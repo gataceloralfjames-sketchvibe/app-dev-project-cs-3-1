@@ -2,16 +2,25 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { apiRequest, ApiError, type ApiTask, type ApiUser } from "../lib/api";
+import { apiRequest, ApiError, type ApiTask, type ApiUser, type TaskPriority } from "../lib/api";
 
 type Task = {
   id: number;
   title: string;
   completed: boolean;
   createdAt: number;
+  priority: TaskPriority;
+  dueDate: string | null;
 };
 
 type Filter = "all" | "open" | "completed";
+
+type TaskSuggestion = {
+  id: string;
+  title: string;
+  priority: TaskPriority;
+  dueDate: string;
+};
 
 export default function TaskMatePage() {
   const router = useRouter();
@@ -23,6 +32,12 @@ export default function TaskMatePage() {
   const [loaded, setLoaded] = useState(false);
   const [authenticated, setAuthenticated] = useState(false);
   const [message, setMessage] = useState("");
+  const [goal, setGoal] = useState("");
+  const [targetDate, setTargetDate] = useState("");
+  const [suggestions, setSuggestions] = useState<TaskSuggestion[]>([]);
+  const [planning, setPlanning] = useState(false);
+  const [addingSuggestionId, setAddingSuggestionId] = useState<string | null>(null);
+  const [plannerMessage, setPlannerMessage] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -59,6 +74,8 @@ export default function TaskMatePage() {
             title: task.title,
             completed: task.completed,
             createdAt: new Date(task.created_at).getTime(),
+            priority: task.priority,
+            dueDate: task.due_date,
           })));
         }
       } catch (error) {
@@ -112,10 +129,86 @@ export default function TaskMatePage() {
         title: savedTask.title,
         completed: savedTask.completed,
         createdAt: new Date(savedTask.created_at).getTime(),
+        priority: savedTask.priority,
+        dueDate: savedTask.due_date,
       }, ...current]);
       setTitle("");
     } catch (error) {
       reportRequestError(error);
+    }
+  }
+
+  async function createPlan(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setPlanning(true);
+    setPlannerMessage("");
+    setSuggestions([]);
+
+    try {
+      const result = await apiRequest<{
+        suggestions: Array<{ title: string; priority: TaskPriority; due_date: string | null }>;
+      }>("ai/plan", {
+        method: "POST",
+        body: JSON.stringify({ goal: goal.trim(), target_date: targetDate || null }),
+      });
+
+      setSuggestions(result.suggestions.map((suggestion) => ({
+        id: crypto.randomUUID(),
+        title: suggestion.title,
+        priority: suggestion.priority,
+        dueDate: suggestion.due_date ?? "",
+      })));
+      setPlannerMessage("Review and edit suggestions before adding them to your tasks.");
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 401) {
+        router.replace("/login");
+      } else {
+        setPlannerMessage(error instanceof Error ? error.message : "Could not create a plan.");
+      }
+    } finally {
+      setPlanning(false);
+    }
+  }
+
+  function updateSuggestion(id: string, updates: Partial<Omit<TaskSuggestion, "id">>) {
+    setSuggestions((current) => current.map((suggestion) =>
+      suggestion.id === id ? { ...suggestion, ...updates } : suggestion,
+    ));
+  }
+
+  async function addSuggestion(suggestion: TaskSuggestion) {
+    const cleanTitle = suggestion.title.trim();
+    if (!cleanTitle || addingSuggestionId) return;
+
+    setAddingSuggestionId(suggestion.id);
+    setPlannerMessage("");
+    try {
+      const savedTask = await apiRequest<ApiTask>("tasks", {
+        method: "POST",
+        body: JSON.stringify({
+          title: cleanTitle,
+          priority: suggestion.priority,
+          due_date: suggestion.dueDate || null,
+        }),
+      });
+      setTasks((current) => [{
+        id: savedTask.id,
+        title: savedTask.title,
+        completed: savedTask.completed,
+        createdAt: new Date(savedTask.created_at).getTime(),
+        priority: savedTask.priority,
+        dueDate: savedTask.due_date,
+      }, ...current]);
+      setSuggestions((current) => current.filter((item) => item.id !== suggestion.id));
+      setPlannerMessage("Task added.");
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 401) {
+        router.replace("/login");
+      } else {
+        setPlannerMessage(error instanceof Error ? error.message : "Could not add this task.");
+      }
+    } finally {
+      setAddingSuggestionId(null);
     }
   }
 
@@ -223,6 +316,93 @@ export default function TaskMatePage() {
             </div>
           </div>
 
+          <section className="ai-planner" aria-labelledby="ai-planner-title">
+            <div className="ai-planner-heading">
+              <div>
+                <p className="eyebrow">Gemini AI</p>
+                <h2 id="ai-planner-title">Plan a goal</h2>
+              </div>
+            </div>
+            <form className="ai-planner-form" onSubmit={createPlan}>
+              <label htmlFor="goal">What do you want to accomplish?</label>
+              <textarea
+                id="goal"
+                value={goal}
+                onChange={(event) => setGoal(event.target.value)}
+                placeholder="For example: Prepare for my biology exam"
+                maxLength={500}
+                minLength={5}
+                required
+                rows={3}
+              />
+              <div className="ai-planner-actions">
+                <label htmlFor="target-date">Target date (optional)</label>
+                <input
+                  id="target-date"
+                  type="date"
+                  value={targetDate}
+                  min={new Date().toISOString().slice(0, 10)}
+                  onChange={(event) => setTargetDate(event.target.value)}
+                />
+                <button className="primary-button" type="submit" disabled={planning || goal.trim().length < 5}>
+                  {planning ? "Planning..." : "Suggest tasks"}
+                </button>
+              </div>
+            </form>
+            <p className="ai-privacy-note">Your goal is sent to Google Gemini to generate suggestions. Suggestions are not saved unless you add them.</p>
+            {plannerMessage && <p className="auth-message" role="status">{plannerMessage}</p>}
+            {suggestions.length > 0 && (
+              <div className="suggestion-list" aria-label="Review AI suggestions">
+                {suggestions.map((suggestion) => (
+                  <article className="suggestion-card" key={suggestion.id}>
+                    <label className="suggestion-title-label" htmlFor={`suggestion-title-${suggestion.id}`}>Task title</label>
+                    <input
+                      id={`suggestion-title-${suggestion.id}`}
+                      value={suggestion.title}
+                      onChange={(event) => updateSuggestion(suggestion.id, { title: event.target.value })}
+                      maxLength={120}
+                    />
+                    <div className="suggestion-fields">
+                      <label>
+                        Priority
+                        <select
+                          value={suggestion.priority}
+                          onChange={(event) => {
+                            const value = event.target.value;
+                            if (value === "low" || value === "medium" || value === "high") {
+                              updateSuggestion(suggestion.id, { priority: value });
+                            }
+                          }}
+                        >
+                          <option value="low">Low</option>
+                          <option value="medium">Medium</option>
+                          <option value="high">High</option>
+                        </select>
+                      </label>
+                      <label>
+                        Due date
+                        <input
+                          type="date"
+                          value={suggestion.dueDate}
+                          min={new Date().toISOString().slice(0, 10)}
+                          onChange={(event) => updateSuggestion(suggestion.id, { dueDate: event.target.value })}
+                        />
+                      </label>
+                      <button
+                        type="button"
+                        className="save-button"
+                        disabled={!suggestion.title.trim() || addingSuggestionId !== null}
+                        onClick={() => void addSuggestion(suggestion)}
+                      >
+                        {addingSuggestionId === suggestion.id ? "Adding..." : "Add task"}
+                      </button>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+          </section>
+
           <form className="task-form" onSubmit={addTask}>
             <input
               value={title}
@@ -290,7 +470,13 @@ export default function TaskMatePage() {
                     </form>
                   ) : (
                     <>
-                      <span className="task-title">{task.title}</span>
+                      <div className="task-copy">
+                        <span className="task-title">{task.title}</span>
+                        <div className="task-meta">
+                          <span className={`priority-badge priority-${task.priority}`}>{task.priority} priority</span>
+                          {task.dueDate && <span>Due {task.dueDate}</span>}
+                        </div>
+                      </div>
                       <div className="task-actions">
                         <button type="button" className="icon-button" onClick={() => beginEdit(task)} aria-label={`Edit ${task.title}`}>
                           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.5 6.5l4 4M4.5 19.5l4.2-.8 9.8-9.8a2.8 2.8 0 00-4-4l-9.8 9.8-.8 4.2-.8.8z" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>

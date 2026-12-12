@@ -23,7 +23,9 @@ class TaskApiTest extends TestCase
 
         $create->assertCreated()
             ->assertJsonPath('title', 'Study for exam')
-            ->assertJsonPath('completed', false);
+            ->assertJsonPath('completed', false)
+            ->assertJsonPath('priority', 'medium')
+            ->assertJsonPath('due_date', null);
 
         $id = $create->json('id');
 
@@ -37,6 +39,13 @@ class TaskApiTest extends TestCase
         ])->assertOk()
             ->assertJsonPath('title', 'Submit project')
             ->assertJsonPath('completed', true);
+
+        $this->patchJson("/api/tasks/$id", [
+            'priority' => 'high',
+            'due_date' => now()->addDays(3)->toDateString(),
+        ])->assertOk()
+            ->assertJsonPath('priority', 'high')
+            ->assertJsonPath('due_date', now()->addDays(3)->toDateString());
 
         $this->deleteJson("/api/tasks/$id")
             ->assertNoContent();
@@ -77,5 +86,17 @@ class TaskApiTest extends TestCase
         $this->postJson('/api/tasks', [])
             ->assertUnprocessable()
             ->assertJsonValidationErrors('title');
+    }
+
+    public function test_task_priority_and_due_date_are_validated(): void
+    {
+        Sanctum::actingAs(User::factory()->create());
+
+        $this->postJson('/api/tasks', [
+            'title' => 'Prepare presentation',
+            'priority' => 'urgent',
+            'due_date' => now()->subDay()->toDateString(),
+        ])->assertUnprocessable()
+            ->assertJsonValidationErrors(['priority', 'due_date']);
     }
 }

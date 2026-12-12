@@ -42,5 +42,11 @@ class AppServiceProvider extends ServiceProvider
 
             return Limit::perMinute(120)->by('tasks:'.$userId);
         });
+
+        RateLimiter::for('ai-planner', function (Request $request): Limit {
+            $userId = $request->user()?->getAuthIdentifier() ?? 'unknown';
+
+            return Limit::perMinute(8)->by('ai-planner:'.$userId);
+        });
     }
 }
